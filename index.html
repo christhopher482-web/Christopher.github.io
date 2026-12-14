@@ -1,0 +1,2411 @@
+<!--
+  =============================================================================
+  XERONOIDCLOTHES.COM — PUBLIC STOREFRONT & STUDIO CMS (LAMPUNG · IDR 100K)
+  License: CC0 1.0 Universal (Public Domain Dedication) & Open Source
+  Domain: https://xeronoidclothes.com
+  =============================================================================
+-->
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XERONOID — Architectural Heavyweight Streetwear | Drop 01 Lampung</title>
+  <link rel="canonical" href="https://xeronoidclothes.com/" />
+  <meta name="description" content="Xeronoid is a premium, futuristic streetwear brand designed for highly mobile young people, offering both comfort and an effortless, edgy style." />
+  <meta name="keywords" content="Xeronoid, Xeronoidclothes, futuristic streetwear, heavyweight hoodie, Lampung streetwear, Drop 01, numbered batches" />
+  <meta name="theme-color" content="#F7F7F5" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Custom Inline SVG 'X' Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Cpath d='M18 16h8l6 11 6-11h8L36 32l11 16h-8l-7-12-7 12h-8l11-16-10-16z' fill='%23F7F7F5'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Metadata -->
+  <meta property="og:site_name" content="Xeronoid" />
+  <meta property="og:url" content="https://xeronoidclothes.com/" />
+  <meta property="og:title" content="XERONOID — Futuristic Streetwear | Drop 01 Lampung" />
+  <meta property="og:description" content="Xeronoid is a premium, futuristic streetwear brand designed for highly mobile young people, offering both comfort and an effortless, edgy style." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=85" />
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "Xeronoid",
+    "url": "https://xeronoidclothes.com/",
+    "description": "Xeronoid is a premium, futuristic streetwear brand designed for highly mobile young people, offering both comfort and an effortless, edgy style.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bandar Lampung",
+      "addressRegion": "Lampung",
+      "addressCountry": "ID"
+    },
+    "brand": {
+      "@type": "Brand",
+      "name": "Xeronoid"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F7F7F5',
+            surface: '#FFFFFF',
+            hairline: '#E5E5E3',
+            ink: '#111111',
+            slateMuted: '#6B6B6B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F7F7F5;
+      --ink-primary: #111111;
+      --ink-muted: #6B6B6B;
+      --border-hairline: #E5E5E3;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .xenoroid-wordmark-text {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 0.82;
+      background: linear-gradient(180deg, #9E9E9E 0%, #C2C2C0 52%, #E6E6E4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+    }
+
+    .panoramic-panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panoramic-panel img {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .panoramic-panel:hover img {
+      transform: scale(1.06);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F7F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CCCCCC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #999999;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F7F5] text-[#111111] selection:bg-[#111111] selection:text-white">
+
+  <!-- =====================================================================
+       GOOGLE ACCOUNT CHOOSER MODAL (TOP-RIGHT POPOVER)
+  ====================================================================== -->
+  <div id="google-chooser-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div onclick="closeGoogleChooserModal()" class="fixed inset-0 bg-black/25 backdrop-blur-[1px]"></div>
+    <div style="position: fixed; top: 4.5rem; right: 1.5rem; left: auto;" class="z-10 w-[calc(100vw-2rem)] max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-[#E5E5E3]">
+      <div class="flex items-center justify-between border-b border-[#E5E5E3] pb-4 mb-5">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <div>
+            <h3 class="text-[15px] font-semibold text-[#111111]">Pilih Akun Google</h3>
+            <p class="text-[11px] text-[#6B6B6B]">Untuk melanjutkan ke xeronoidclothes.com</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeGoogleChooserModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F5] text-[#111111] hover:bg-[#E5E5E3] cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-2 mb-5">
+        <button
+          type="button"
+          onclick="completeGoogleChooserSelection('Xeronoid Member', 'member@gmail.com')"
+          class="w-full flex items-center gap-3 rounded-2xl border border-[#E5E5E3] bg-white p-3 text-left hover:border-[#111111] hover:bg-[#F7F7F5] transition-colors cursor-pointer"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-white text-xs font-semibold">X</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-semibold text-[#111111] truncate">Xeronoid Member</p>
+            <p class="font-mono text-[11px] text-[#6B6B6B] truncate">member@gmail.com</p>
+          </div>
+        </button>
+
+        <button
+          id="chooser-owner-preset-btn"
+          type="button"
+          onclick="completeGoogleChooserSelection('Owner Xeronoid', state.security.ownerEmail || 'owner@xeronoidclothes.com')"
+          class="hidden w-full flex items-center gap-3 rounded-2xl border border-[#E5E5E3] bg-white p-3 text-left hover:border-[#111111] hover:bg-[#F7F7F5] transition-colors cursor-pointer"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-700 text-white text-xs font-semibold">O</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-semibold text-[#111111] truncate">Owner Xeronoid</p>
+            <p id="chooser-owner-email-label" class="font-mono text-[11px] text-[#6B6B6B] truncate">owner@xeronoidclothes.com</p>
+          </div>
+        </button>
+      </div>
+
+      <form onsubmit="submitCustomGoogleChooser(event)" class="border-t border-[#E5E5E3] pt-4 space-y-2.5">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Gunakan akun Google lain</p>
+        <input
+          id="chooser-custom-email"
+          type="email"
+          required
+          placeholder="Email akun Google (contoh@gmail.com)"
+          class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2.5 text-[12.5px] focus:border-[#111111] focus:bg-white focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="w-full rounded-full bg-[#111111] px-4 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#242424] transition-colors cursor-pointer"
+        >
+          Lanjutkan dengan Akun Google
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ADMIN OWNER GATE MODAL (STUDIO CMS AUTHENTICATION)
+  ====================================================================== -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeAdminAuthModal()" class="fixed inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#E5E5E3]">
+      <div class="flex items-center justify-between border-b border-[#E5E5E3] pb-4 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#111111] text-white font-mono text-xs font-bold">X</div>
+          <h3 class="text-[16px] font-semibold text-[#111111]">Owner Portal Gate</h3>
+        </div>
+        <button type="button" onclick="closeAdminAuthModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F5] text-[#111111] cursor-pointer">✕</button>
+      </div>
+      <p class="text-[13px] text-[#6B6B6B] mb-5">
+        Masuk dengan Akun Google Owner terdaftar untuk membuka <strong>Xeronoid Studio CMS</strong>.
+      </p>
+      <div id="auth-error-box" class="hidden mb-4 rounded-xl bg-red-50 border border-red-200 p-3 text-[12px] text-red-700"></div>
+      <div class="space-y-3">
+        <button
+          type="button"
+          onclick="closeAdminAuthModal(); openGoogleChooserModal(true);"
+          class="w-full flex items-center justify-center gap-2.5 rounded-full bg-[#111111] px-5 py-3 text-[13px] font-medium text-white hover:bg-[#242424] cursor-pointer"
+        >
+          <span>Login dengan Akun Google Owner</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: PUBLIC STOREFRONT (XERONOIDCLOTHES.COM)
+  ====================================================================== -->
+  <div id="storefront-view" class="min-h-screen flex flex-col">
+
+    <!-- Minimalist Top Navigation -->
+    <header class="sticky top-0 z-30 border-b border-[#E5E5E3]/80 bg-[#F7F7F5]/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-8 py-3.5">
+        <a href="#top" class="flex items-center group">
+          <span class="text-[14px] font-semibold tracking-tight text-[#111111]">Xeronoid</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#6B6B6B]">
+          <a href="#shop" class="hover:text-[#111111] transition-colors">Shop</a>
+          <a href="#lookbook" class="hover:text-[#111111] transition-colors">Lookbook</a>
+          <a href="#drops" class="hover:text-[#111111] transition-colors">Drops</a>
+          <a href="#footer" class="hover:text-[#111111] transition-colors">Info</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Shopping Bag Button (Circular Icon) -->
+          <button
+            type="button"
+            onclick="openBagDrawer()"
+            aria-label="Shopping Bag"
+            class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E3] bg-white text-[#111111] hover:border-[#111111] transition-colors shadow-2xs cursor-pointer"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 7h12l1 13H5L6 7Z" />
+              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span id="nav-bag-count" class="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#111111] px-1 font-mono text-[9.5px] font-semibold text-white">0</span>
+          </button>
+
+          <!-- Login Google Button -->
+          <button
+            id="nav-google-login-btn"
+            type="button"
+            onclick="triggerDirectGoogleSignIn(false)"
+            class="inline-flex items-center gap-2 rounded-full bg-[#111111] px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#242424] transition-colors shadow-2xs cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>Login Google</span>
+          </button>
+
+          <!-- Signed-in User Profile Pill & Dropdown -->
+          <div id="nav-user-profile-wrapper" class="relative hidden">
+            <button
+              type="button"
+              onclick="toggleUserDropdown()"
+              class="inline-flex items-center gap-2 rounded-full bg-[#111111] pl-1.5 pr-3 py-1 text-[12px] font-medium text-white hover:bg-[#242424] transition-colors cursor-pointer"
+            >
+              <img id="nav-user-avatar" src="https://placehold.co/80x80/111111/FFFFFF?text=X" alt="Profile" class="h-5 w-5 rounded-full object-cover" />
+              <span id="nav-user-name" class="max-w-[95px] truncate">Member</span>
+              <span class="text-[10px] text-neutral-300">▾</span>
+            </button>
+
+            <div id="user-account-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl border border-[#E5E5E3] bg-white p-2 shadow-xl z-40">
+              <div class="px-3 py-2 border-b border-[#E5E5E3] mb-1">
+                <p id="dropdown-user-fullname" class="text-[13px] font-semibold text-[#111111] truncate">Member</p>
+                <p id="dropdown-user-email" class="font-mono text-[10.5px] text-[#6B6B6B] truncate">member@gmail.com</p>
+              </div>
+              <button
+                id="dropdown-cms-btn"
+                type="button"
+                onclick="toggleUserDropdown(); openAdminPortal();"
+                class="hidden w-full text-left rounded-xl px-3 py-2 text-[12px] font-medium text-[#111111] hover:bg-[#F7F7F5] transition-colors cursor-pointer"
+              >
+                Admin Portal (Studio CMS)
+              </button>
+              <button
+                type="button"
+                onclick="toggleUserDropdown(); handleGoogleSignOut();"
+                class="w-full text-left rounded-xl px-3 py-2 text-[12px] font-medium text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+              >
+                Keluar Akun
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION WITH GIANT WORDMARK & 7-PANEL CONCAVE ARCH GALLERY -->
+    <section id="top" class="pt-10 sm:pt-14 pb-12 overflow-hidden">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-8 text-center">
+        <h1 id="hero-wordmark" class="xenoroid-wordmark-text text-[14.5vw] sm:text-[13vw] xl:text-[184px] uppercase tracking-tighter mx-auto">
+          XERONOID
+        </h1>
+      </div>
+
+      <!-- 7-Panel Concave Panoramic Gallery -->
+      <div class="relative w-full mt-2 sm:mt-4">
+        <svg class="pointer-events-none absolute top-0 left-0 w-full h-[36px] sm:h-[68px] z-20 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,6 Q720,84 0,6 Z" fill="#F7F7F5" />
+        </svg>
+
+        <div id="hero-panoramic-grid" class="grid grid-cols-3 sm:grid-cols-7 gap-2 sm:gap-3 px-2 sm:px-4 h-[260px] sm:h-[380px] lg:h-[440px]"></div>
+
+        <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-[36px] sm:h-[68px] z-20 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,80 L1440,80 L1440,74 Q720,-4 0,74 Z" fill="#F7F7F5" />
+        </svg>
+      </div>
+
+      <!-- Hero Editorial Copy & Primary CTA -->
+      <div class="mx-auto max-w-2xl px-4 sm:px-8 text-center mt-8 sm:mt-10">
+        <p id="hero-droplabel" class="font-mono text-[11px] uppercase tracking-wider text-[#6B6B6B] mb-2 hidden"></p>
+        <h2 id="hero-headline" class="text-[28px] sm:text-[38px] font-semibold tracking-tight text-[#111111]">
+          Welcome to Xeronoid
+        </h2>
+        <p id="hero-subheadline" class="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-[#6B6B6B]">
+          Xeronoid is a premium, futuristic streetwear brand designed for highly mobile young people, offering both comfort and an effortless, edgy style.
+        </p>
+
+        <div class="mt-7 flex flex-col items-center justify-center gap-3">
+          <a
+            href="#shop"
+            class="inline-flex items-center gap-3 rounded-full bg-[#111111] pl-6 pr-2 py-2 text-[13px] font-medium text-white hover:bg-[#242424] transition-all shadow-sm"
+          >
+            <span id="hero-cta-text">Buy Now</span>
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#111111] text-xs">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="shop" class="border-t border-[#E5E5E3] py-14 sm:py-20">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div id="category-filter-bar" class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="filterCatalogCategory('All')" data-cat="All" class="cat-pill rounded-full bg-[#111111] px-4 py-1.5 text-[12px] font-medium text-white transition-colors cursor-pointer">All</button>
+            <button type="button" onclick="filterCatalogCategory('Outerwear')" data-cat="Outerwear" class="cat-pill rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors cursor-pointer">Outerwear</button>
+            <button type="button" onclick="filterCatalogCategory('Bottoms')" data-cat="Bottoms" class="cat-pill rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors cursor-pointer">Bottoms</button>
+            <button type="button" onclick="filterCatalogCategory('Tops')" data-cat="Tops" class="cat-pill rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors cursor-pointer">Tops</button>
+            <button type="button" onclick="filterCatalogCategory('Accessories')" data-cat="Accessories" class="cat-pill rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors cursor-pointer">Accessories</button>
+          </div>
+          <p class="font-mono text-[11px] text-[#6B6B6B]">Bandar Lampung Dispatch · Ready Stock</p>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- LOOKBOOK SECTION -->
+    <section id="lookbook" class="border-t border-[#E5E5E3] bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[#6B6B6B]">Editorial Archive</p>
+            <h2 class="text-[26px] sm:text-[32px] font-semibold tracking-tight text-[#111111] mt-1">Lampung Lookbook</h2>
+          </div>
+          <p class="text-[13px] text-[#6B6B6B] max-w-md">
+            Architectural silhouettes photographed across concrete landmarks in Bandar Lampung.
+          </p>
+        </div>
+
+        <div id="lookbook-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- DROPS SCHEDULE SECTION -->
+    <section id="drops" class="border-t border-[#E5E5E3] py-14 sm:py-20">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <div class="mb-8">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#6B6B6B]">Release Index</p>
+          <h2 class="text-[26px] sm:text-[32px] font-semibold tracking-tight text-[#111111] mt-1">Drop Schedule</h2>
+        </div>
+        <div id="drops-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="mt-auto border-t border-[#E5E5E3] bg-white py-12">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <p class="font-mono text-[13px] font-semibold tracking-tight text-[#111111]">Xeronoidclothes.com</p>
+            <p class="mt-2 max-w-md text-[12.5px] leading-relaxed text-[#6B6B6B]">
+              Xeronoid is a premium, futuristic streetwear brand designed for highly mobile young people, offering both comfort and an effortless, edgy style.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-6 text-[12.5px] font-medium text-[#6B6B6B]">
+            <a href="#shop" class="hover:text-[#111111]">Catalog</a>
+            <a href="#lookbook" class="hover:text-[#111111]">Lookbook</a>
+            <a href="#drops" class="hover:text-[#111111]">Drops</a>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-[#E5E5E3] pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[#6B6B6B]">
+          <span>© 2026 Xeronoid - Bandar Lampung, Indonesia</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 2: XERONOID STUDIO CMS (7-MODULE CLOUD WORKSPACE)
+  ====================================================================== -->
+  <div id="cms-view" class="hidden min-h-screen flex-col bg-[#F7F7F5]">
+    <header class="sticky top-0 z-40 border-b border-[#E5E5E3] bg-white px-4 sm:px-8 py-3">
+      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#111111] text-white font-mono text-xs font-bold">X</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[14px] font-semibold tracking-tight text-[#111111]">XERONOID STUDIO CMS</span>
+              <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-800">
+                FIRESTORE LIVE
+              </span>
+            </div>
+            <p class="font-mono text-[10px] text-[#6B6B6B]">https://xeronoidclothes.com · Lampung Cloud Engine</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 rounded-full border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-1">
+            <img id="cms-admin-avatar" src="https://placehold.co/40x40/111111/FFFFFF?text=X" alt="Owner" class="h-5 w-5 rounded-full object-cover" />
+            <span id="cms-admin-email" class="font-mono text-[11px] text-[#111111]">owner@xeronoidclothes.com</span>
+          </div>
+
+          <button
+            type="button"
+            onclick="handleGoogleSignOut()"
+            class="rounded-full border border-[#E5E5E3] bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#6B6B6B] hover:border-[#111111] hover:text-[#111111] transition-colors cursor-pointer"
+          >
+            Sign Out
+          </button>
+
+          <button
+            type="button"
+            onclick="switchAppView('storefront')"
+            class="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-[12px] font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer"
+          >
+            <span>Public Storefront</span>
+            <span>↗</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto flex w-full max-w-[1600px] flex-1 flex-col lg:flex-row">
+      <!-- Left Studio Sidebar -->
+      <aside class="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-[#E5E5E3] bg-white p-3 sm:p-5">
+        <p class="hidden lg:block font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B] px-3 mb-2">
+          Cloud CMS Modules
+        </p>
+        <nav class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar" aria-label="CMS Navigation">
+          <button type="button" data-tab="overview" onclick="switchCMSTab('overview')" class="cms-nav-btn shrink-0 flex items-center justify-between rounded-xl bg-[#111111] px-3.5 py-2.5 text-[12.5px] font-medium text-white transition-colors cursor-pointer">
+            <span>01. Overview Dashboard</span>
+          </button>
+          <button type="button" data-tab="hero" onclick="switchCMSTab('hero')" class="cms-nav-btn shrink-0 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium text-[#6B6B6B] hover:bg-[#F7F7F5] hover:text-[#111111] transition-colors cursor-pointer">
+            <span>02. Hero & 7-Panel Arch</span>
+          </button>
+          <button type="button" data-tab="products" onclick="switchCMSTab('products')" class="cms-nav-btn shrink-0 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium text-[#6B6B6B] hover:bg-[#F7F7F5] hover:text-[#111111] transition-colors cursor-pointer">
+            <span>03. Products & Inventory</span>
+            <span id="cms-badge-products" class="ml-2 rounded-full bg-[#F0F0EE] px-2 py-0.5 font-mono text-[10px] text-[#111111]">0</span>
+          </button>
+          <button type="button" data-tab="lookbook" onclick="switchCMSTab('lookbook')" class="cms-nav-btn shrink-0 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium text-[#6B6B6B] hover:bg-[#F7F7F5] hover:text-[#111111] transition-colors cursor-pointer">
+            <span>04. Lookbook Manager</span>
+          </button>
+          <button type="button" data-tab="drops" onclick="switchCMSTab('drops')" class="cms-nav-btn shrink-0 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium text-[#6B6B6B] hover:bg-[#F7F7F5] hover:text-[#111111] transition-colors cursor-pointer">
+            <span>05. Drops & Releases</span>
+          </button>
+          <button type="button" data-tab="orders" onclick="switchCMSTab('orders')" class="cms-nav-btn shrink-0 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium text-[#6B6B6B] hover:bg-[#F7F7F5] hover:text-[#111111] transition-colors cursor-pointer">
+            <span>06. Orders & Fulfillment</span>
+            <span id="cms-badge-orders" class="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-800">0</span>
+          </button>
+          <button type="button" data-tab="domain" onclick="switchCMSTab('domain')" class="cms-nav-btn shrink-0 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium text-[#6B6B6B] hover:bg-[#F7F7F5] hover:text-[#111111] transition-colors cursor-pointer">
+            <span>07. Domain & Go-Live</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Workspace Area -->
+      <section class="flex-1 p-5 sm:p-8 lg:p-10 overflow-y-auto">
+
+        <!-- MODULE 1: OVERVIEW DASHBOARD -->
+        <div id="cms-panel-overview" class="cms-module space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                <p class="font-mono text-[11px] uppercase text-[#6B6B6B]">LIVE FIRESTORE SYNC · XERONOIDCLOTHES.COM</p>
+              </div>
+              <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#111111] mt-1">Overview Dashboard</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="seedDefaultCloudData(true)" class="rounded-full border border-[#E5E5E3] bg-white px-4 py-2 font-mono text-[11px] text-[#111111] hover:border-[#111111] cursor-pointer">
+                Reseed Drop 01 Defaults
+              </button>
+              <button type="button" onclick="switchCMSTab('products'); openProductEditorModal();" class="rounded-full bg-[#111111] px-4 py-2 text-[12px] font-medium text-white hover:bg-[#242424] cursor-pointer">
+                + New Batch Item
+              </button>
+            </div>
+          </div>
+
+          <div id="cms-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#E5E5E3] px-6 py-4">
+              <div>
+                <h3 class="text-[15px] font-semibold text-[#111111]">Live Storefront Orders</h3>
+                <p class="text-[12px] text-[#6B6B6B]">Real-time orders synced from https://xeronoidclothes.com</p>
+              </div>
+              <button type="button" onclick="switchCMSTab('orders')" class="font-mono text-[11px] underline text-[#111111] cursor-pointer">
+                Fulfillment Queue →
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-[12.5px]">
+                <thead class="bg-[#F7F7F5] font-mono text-[10px] uppercase text-[#6B6B6B] border-b border-[#E5E5E3]">
+                  <tr>
+                    <th class="px-6 py-3">Order #</th>
+                    <th class="px-6 py-3">Customer</th>
+                    <th class="px-6 py-3">Items</th>
+                    <th class="px-6 py-3">Total</th>
+                    <th class="px-6 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="cms-overview-orders-body" class="divide-y divide-[#E5E5E3]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 2: HERO & 7-PANEL ARCH EDITOR -->
+        <div id="cms-panel-hero" class="cms-module hidden space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase text-[#6B6B6B]">XERONOID_CONFIG / HERO</p>
+              <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#111111]">Hero & 7-Panel Arch Editor</h2>
+            </div>
+            <button type="button" onclick="saveHeroToFirestore()" class="rounded-full bg-[#111111] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#242424] cursor-pointer">
+              Publish to Cloud Storefront
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5] p-5 overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">INTERACTIVE MINIATURE CONCAVE ARCH PREVIEW</span>
+              <span class="font-mono text-[10px] text-emerald-700">● REAL-TIME PREVIEW</span>
+            </div>
+            <div class="relative w-full overflow-hidden rounded-xl border border-[#E5E5E3] bg-[#F7F7F5]">
+              <svg class="pointer-events-none absolute top-0 left-0 w-full h-[24px] z-20 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path d="M0,0 L1440,0 L1440,6 Q720,84 0,6 Z" fill="#F7F7F5" />
+              </svg>
+              <div id="cms-hero-mini-arch" class="grid grid-cols-7 gap-1.5 h-[150px] sm:h-[190px] bg-[#F7F7F5]"></div>
+              <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-[24px] z-20 block" viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path d="M0,80 L1440,80 L1440,74 Q720,-4 0,74 Z" fill="#F7F7F5" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white p-6 space-y-5">
+            <h3 class="text-[15px] font-semibold text-[#111111] border-b border-[#E5E5E3] pb-3">Hero Editorial Copy</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] text-[#6B6B6B] mb-1.5">Top Eyebrow</label>
+                <input id="cms-hero-eyebrow" type="text" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2.5 text-[13px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-[#6B6B6B] mb-1.5">Display Wordmark</label>
+                <input id="cms-hero-wordmark" type="text" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2.5 text-[13px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-[#6B6B6B] mb-1.5">Drop Label</label>
+                <input id="cms-hero-droplabel" type="text" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2.5 font-mono text-[13px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-mono text-[11px] text-[#6B6B6B] mb-1.5">Main Headline</label>
+                <input id="cms-hero-headline" type="text" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2.5 text-[13px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-[#6B6B6B] mb-1.5">Primary CTA Button Text</label>
+                <input id="cms-hero-cta" type="text" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2.5 text-[13px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+              </div>
+              <div class="md:col-span-3">
+                <label class="block font-mono text-[11px] text-[#6B6B6B] mb-1.5">Subheadline</label>
+                <textarea id="cms-hero-subheadline" rows="2" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2.5 text-[13px] focus:border-[#111111] focus:bg-white focus:outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white p-6 space-y-5">
+            <h3 class="text-[15px] font-semibold text-[#111111] border-b border-[#E5E5E3] pb-3">7 Panoramic Arch Panel Photo URLs</h3>
+            <div id="cms-hero-panels-inputs" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- MODULE 3: PRODUCTS & INVENTORY MANAGER -->
+        <div id="cms-panel-products" class="cms-module hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase text-[#6B6B6B]">XERONOID_PRODUCTS</p>
+              <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#111111]">Products & Inventory Manager</h2>
+            </div>
+            <button type="button" onclick="openProductEditorModal()" class="rounded-full bg-[#111111] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#242424] cursor-pointer">
+              + Add New Batch Item
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-[12.5px]">
+                <thead class="bg-[#F7F7F5] font-mono text-[10px] uppercase text-[#6B6B6B] border-b border-[#E5E5E3]">
+                  <tr>
+                    <th class="px-5 py-3.5">Garment</th>
+                    <th class="px-5 py-3.5">Category / GSM / Batch</th>
+                    <th class="px-5 py-3.5">Price (IDR)</th>
+                    <th class="px-5 py-3.5">Size Stock (S/M/L/XL)</th>
+                    <th class="px-5 py-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cms-products-tbody" class="divide-y divide-[#E5E5E3]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4: LOOKBOOK MANAGER -->
+        <div id="cms-panel-lookbook" class="cms-module hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase text-[#6B6B6B]">XERONOID_LOOKBOOK</p>
+              <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#111111]">Lookbook Manager</h2>
+            </div>
+            <button type="button" onclick="openLookbookEditorModal()" class="rounded-full bg-[#111111] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#242424] cursor-pointer">
+              + Add Lookbook Entry
+            </button>
+          </div>
+
+          <div id="cms-lookbook-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- MODULE 5: DROPS & RELEASES MANAGER -->
+        <div id="cms-panel-drops" class="cms-module hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase text-[#6B6B6B]">XERONOID_DROPS</p>
+              <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#111111]">Drops & Releases Manager</h2>
+            </div>
+            <button type="button" onclick="openDropEditorModal()" class="rounded-full bg-[#111111] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#242424] cursor-pointer">
+              + Schedule Drop
+            </button>
+          </div>
+
+          <div id="cms-drops-list" class="space-y-4"></div>
+        </div>
+
+        <!-- MODULE 6: ORDERS & FULFILLMENT MANAGER -->
+        <div id="cms-panel-orders" class="cms-module hidden space-y-6">
+          <div>
+            <p class="font-mono text-[11px] uppercase text-[#6B6B6B]">XERONOID_ORDERS</p>
+            <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#111111]">Orders & Fulfillment Manager</h2>
+          </div>
+
+          <div id="cms-orders-list" class="space-y-4"></div>
+        </div>
+
+        <!-- MODULE 7: DOMAIN & GO-LIVE (XERONOIDCLOTHES.COM) -->
+        <div id="cms-panel-domain" class="cms-module hidden space-y-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase text-[#6B6B6B]">PRODUCTION DEPLOYMENT TOOLKIT</p>
+            <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#111111]">Domain & Go-Live (xeronoidclothes.com)</h2>
+          </div>
+
+          <!-- Owner Security PIN Lock Configuration -->
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E5E3] pb-3">
+              <div>
+                <h3 class="text-[15px] font-semibold text-[#111111]">Admin Owner Lock & Security PIN</h3>
+                <p class="text-[12px] text-[#6B6B6B]">Stored in Firestore <code class="font-mono">xenoroid_config/security</code> to restrict CMS Studio access to the store owner.</p>
+              </div>
+              <span id="security-pin-status" class="font-mono text-[11px] text-emerald-700">● OWNER LOCKED</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Authorized Owner Email</label>
+                <input id="sec-owner-email" type="email" placeholder="owner@xeronoidclothes.com" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2 text-[13px]" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Admin Security PIN (Optional)</label>
+                <input id="sec-owner-pin" type="text" placeholder="e.g. 202688" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3.5 py-2 font-mono text-[13px]" />
+              </div>
+              <button type="button" onclick="saveSecurityConfig()" class="rounded-full bg-[#111111] px-5 py-2.5 text-[12px] font-medium text-white hover:bg-[#242424] cursor-pointer">
+                Save Security Lock
+              </button>
+            </div>
+          </div>
+
+          <!-- 1-Click Copyable DNS Records -->
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E5E5E3] pb-3">
+              <div>
+                <h3 class="text-[15px] font-semibold text-[#111111]">DNS Records for xeronoidclothes.com</h3>
+                <p class="text-[12px] text-[#6B6B6B]">Configure these A and CNAME records at your domain registrar (Cloudflare / Namecheap / Porkbun).</p>
+              </div>
+              <button type="button" onclick="copyTextToClipboard(document.getElementById('dns-records-block').innerText, 'DNS records copied!')" class="rounded-full border border-[#111111] px-3.5 py-1.5 font-mono text-[11px] font-medium hover:bg-[#111111] hover:text-white transition-colors cursor-pointer">
+                Copy DNS Records
+              </button>
+            </div>
+            <pre id="dns-records-block" class="rounded-xl bg-[#111111] p-4 font-mono text-[11.5px] text-emerald-300 overflow-x-auto leading-relaxed">Type    Name    Value                           TTL
+A       @       76.76.21.21                     Auto
+CNAME   www     cname.vercel-dns.com            Auto
+TXT     @       "v=spf1 include:_spf.google.com ~all"</pre>
+          </div>
+
+          <!-- Production Firestore Security Rules -->
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E5E5E3] pb-3">
+              <div>
+                <h3 class="text-[15px] font-semibold text-[#111111]">Production Firestore Security Rules</h3>
+                <p class="text-[12px] text-[#6B6B6B]">Allows public catalog reads and customer order creation while restricting writes to signed-in admins.</p>
+              </div>
+              <button type="button" onclick="copyTextToClipboard(document.getElementById('firestore-rules-block').innerText, 'Firestore rules copied!')" class="rounded-full border border-[#111111] px-3.5 py-1.5 font-mono text-[11px] font-medium hover:bg-[#111111] hover:text-white transition-colors cursor-pointer">
+                Copy Rules
+              </button>
+            </div>
+            <pre id="firestore-rules-block" class="rounded-xl bg-[#111111] p-4 font-mono text-[11px] text-neutral-200 overflow-x-auto leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data/{collection}/{docId} {
+      allow read: if true;
+      allow create: if collection == 'xenoroid_orders' || (request.auth != null && !request.auth.token.firebase.sign_in_provider.matches('anonymous'));
+      allow update, delete: if request.auth != null && !request.auth.token.firebase.sign_in_provider.matches('anonymous');
+    }
+  }
+}</pre>
+          </div>
+
+          <!-- 1-Click Downloadable SEO Files -->
+          <div class="rounded-2xl border border-[#E5E5E3] bg-white p-6">
+            <h3 class="text-[15px] font-semibold text-[#111111] mb-1">Search Engine Crawling Assets</h3>
+            <p class="text-[12px] text-[#6B6B6B] mb-4">Download ready-to-upload <code class="font-mono">robots.txt</code> and <code class="font-mono">sitemap.xml</code> configured for <code class="font-mono">https://xeronoidclothes.com/</code>.</p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="downloadSEOFile('robots.txt')" class="rounded-full bg-[#111111] px-5 py-2.5 font-mono text-[12px] text-white hover:bg-[#242424] cursor-pointer">
+                ↓ Download robots.txt
+              </button>
+              <button type="button" onclick="downloadSEOFile('sitemap.xml')" class="rounded-full border border-[#111111] bg-white px-5 py-2.5 font-mono text-[12px] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors cursor-pointer">
+                ↓ Download sitemap.xml
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SLIDE-OVER SHOPPING BAG & CHECKOUT DRAWER (WRITES TO FIRESTORE)
+  ====================================================================== -->
+  <div id="bag-drawer-container" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div id="bag-backdrop" onclick="closeBagDrawer()" class="fixed inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity opacity-0"></div>
+    <div id="bag-panel" class="fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-[#F7F7F5] shadow-2xl transition-transform duration-300 translate-x-full">
+      <div class="flex items-center justify-between border-b border-[#E5E5E3] bg-white px-6 py-4">
+        <div>
+          <h2 class="text-[15px] font-semibold text-[#111111]">Shopping Bag (<span id="drawer-bag-count">0</span>)</h2>
+        </div>
+        <button type="button" onclick="closeBagDrawer()" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F5] text-[#111111] hover:bg-[#E5E5E3] cursor-pointer">✕</button>
+      </div>
+
+      <div id="bag-items-list" class="flex-1 overflow-y-auto px-6 py-4 space-y-3"></div>
+
+      <div class="border-t border-[#E5E5E3] bg-white p-5 space-y-3.5 max-h-[60vh] overflow-y-auto">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">Shipping Details</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ship-name" type="text" required placeholder="Full Name *" class="rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[12px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+            <input id="ship-phone" type="tel" required placeholder="WhatsApp / Phone *" class="rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[12px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+          </div>
+          <input id="ship-email" type="email" required placeholder="Email Address *" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[12px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+          <input id="ship-address" type="text" required placeholder="Street Address, Building / Unit *" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[12px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+          <input id="ship-city" type="text" required placeholder="City & Province (e.g. Bandar Lampung, Lampung) *" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[12px] focus:border-[#111111] focus:bg-white focus:outline-none" />
+        </div>
+
+        <div class="flex justify-between items-center border-t border-[#E5E5E3] pt-3">
+          <span class="text-[14px] font-semibold text-[#111111]">Total (IDR)</span>
+          <span id="bag-subtotal" class="font-mono text-[15px] font-semibold text-[#111111]">0</span>
+        </div>
+
+        <button
+          id="checkout-btn"
+          type="button"
+          onclick="submitCloudCheckout()"
+          class="w-full flex items-center justify-between rounded-full bg-[#111111] pl-5 pr-2 py-2 text-[13px] font-medium text-white hover:bg-[#242424] disabled:opacity-40 cursor-pointer"
+        >
+          <span>Place Cloud Order</span>
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#111111]">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       QUICK-VIEW TECHNICAL SPEC MODAL
+  ====================================================================== -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeQuickView()" class="fixed inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl border border-[#E5E5E3] grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeQuickView()" class="absolute top-3.5 right-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow hover:bg-[#F7F7F5] cursor-pointer">✕</button>
+      <div class="bg-[#EAEAEA] aspect-[4/4] md:aspect-auto h-full">
+        <img id="qv-img" src="" alt="" class="h-full w-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span id="qv-batch" class="rounded-full bg-[#F7F7F5] border border-[#E5E5E3] px-3 py-1 font-mono text-[10px] font-medium text-[#111111]"></span>
+            <span id="qv-gsm" class="rounded-full bg-[#F7F7F5] border border-[#E5E5E3] px-3 py-1 font-mono text-[10px] font-medium text-[#6B6B6B]"></span>
+          </div>
+          <h3 id="qv-title" class="text-[22px] font-semibold tracking-tight text-[#111111]"></h3>
+          <p id="qv-price" class="font-mono text-[18px] font-semibold text-[#111111] mt-3"></p>
+          <p id="qv-desc" class="text-[13px] text-[#6B6B6B] leading-relaxed mt-3"></p>
+          <div class="mt-4 rounded-xl bg-[#F7F7F5] p-3.5 border border-[#E5E5E3]">
+            <p class="font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Technical Construction</p>
+            <p id="qv-specs" class="text-[12px] text-[#111111]"></p>
+          </div>
+          <div class="mt-5">
+            <span class="block font-mono text-[11px] uppercase text-[#6B6B6B] mb-2">Select Size</span>
+            <div id="qv-sizes" class="grid grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+        <button id="qv-add-btn" type="button" class="mt-6 w-full flex items-center justify-between rounded-full bg-[#111111] pl-5 pr-2 py-2 text-[13px] font-medium text-white hover:bg-[#242424] cursor-pointer">
+          <span>Add to Bag</span>
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#111111]">+</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CMS PRODUCT ADD/EDIT MODAL
+  ====================================================================== -->
+  <div id="cms-product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeProductEditorModal()" class="fixed inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-2xl rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#E5E5E3] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#E5E5E3] pb-4 mb-5">
+        <h3 id="cms-prod-modal-title" class="text-[18px] font-semibold text-[#111111]">Edit Batch Item</h3>
+        <button type="button" onclick="closeProductEditorModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F5] text-[#111111] cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveProductToFirestore(event)" class="space-y-4">
+        <input type="hidden" id="edit-prod-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">SKU Code</label>
+            <input id="edit-prod-code" type="text" required placeholder="XNRD-07" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Product Name</label>
+            <input id="edit-prod-name" type="text" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Category</label>
+            <select id="edit-prod-cat" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]">
+              <option value="Outerwear">Outerwear</option>
+              <option value="Bottoms">Bottoms</option>
+              <option value="Tops">Tops</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">GSM / Fabric Spec</label>
+            <input id="edit-prod-gsm" type="text" required placeholder="480 GSM" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Batch Edition</label>
+            <input id="edit-prod-batch" type="text" required placeholder="Batch 01 / 150" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Price IDR (Rp)</label>
+          <input id="edit-prod-idr" type="number" required min="10000" step="5000" value="100000" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[13px]" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Image URL</label>
+          <input id="edit-prod-img" type="url" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Per-Size Inventory Counters</label>
+          <div class="grid grid-cols-4 gap-2.5">
+            <div>
+              <span class="block font-mono text-[10px] text-[#6B6B6B] mb-1">S</span>
+              <input id="edit-stock-S" type="number" min="0" value="10" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+            </div>
+            <div>
+              <span class="block font-mono text-[10px] text-[#6B6B6B] mb-1">M</span>
+              <input id="edit-stock-M" type="number" min="0" value="15" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+            </div>
+            <div>
+              <span class="block font-mono text-[10px] text-[#6B6B6B] mb-1">L</span>
+              <input id="edit-stock-L" type="number" min="0" value="15" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+            </div>
+            <div>
+              <span class="block font-mono text-[10px] text-[#6B6B6B] mb-1">XL</span>
+              <input id="edit-stock-XL" type="number" min="0" value="8" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Description & Cut Spec</label>
+          <textarea id="edit-prod-desc" rows="2" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E5E3]">
+          <button type="button" onclick="closeProductEditorModal()" class="rounded-full border border-[#E5E5E3] px-4 py-2 text-[12px] font-medium text-[#6B6B6B] cursor-pointer">Cancel</button>
+          <button type="submit" class="rounded-full bg-[#111111] px-5 py-2 text-[12px] font-medium text-white cursor-pointer">Save to Firestore</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CMS LOOKBOOK ADD/EDIT MODAL
+  ====================================================================== -->
+  <div id="cms-lookbook-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeLookbookEditorModal()" class="fixed inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#E5E5E3]">
+      <div class="flex items-center justify-between border-b border-[#E5E5E3] pb-4 mb-5">
+        <h3 class="text-[18px] font-semibold text-[#111111]">Lookbook Entry</h3>
+        <button type="button" onclick="closeLookbookEditorModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F5] text-[#111111] cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveLookbookToFirestore(event)" class="space-y-4">
+        <input type="hidden" id="edit-lb-id" />
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Title</label>
+          <input id="edit-lb-title" type="text" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Location</label>
+            <input id="edit-lb-location" type="text" required placeholder="Bandar Lampung, Lampung" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Featured Code</label>
+            <input id="edit-lb-code" type="text" required placeholder="XNRD-01" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Image URL</label>
+          <input id="edit-lb-img" type="url" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Caption</label>
+          <textarea id="edit-lb-caption" rows="2" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E5E3]">
+          <button type="button" onclick="closeLookbookEditorModal()" class="rounded-full border border-[#E5E5E3] px-4 py-2 text-[12px] font-medium text-[#6B6B6B] cursor-pointer">Cancel</button>
+          <button type="submit" class="rounded-full bg-[#111111] px-5 py-2 text-[12px] font-medium text-white cursor-pointer">Save Lookbook</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CMS DROPS ADD/EDIT MODAL
+  ====================================================================== -->
+  <div id="cms-drop-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeDropEditorModal()" class="fixed inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#E5E5E3]">
+      <div class="flex items-center justify-between border-b border-[#E5E5E3] pb-4 mb-5">
+        <h3 class="text-[18px] font-semibold text-[#111111]">Drop Schedule Entry</h3>
+        <button type="button" onclick="closeDropEditorModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F5] text-[#111111] cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveDropToFirestore(event)" class="space-y-4">
+        <input type="hidden" id="edit-drop-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Drop Number</label>
+            <input id="edit-drop-number" type="text" required placeholder="Drop 02" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Status</label>
+            <select id="edit-drop-status" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]">
+              <option value="LIVE">LIVE</option>
+              <option value="UPCOMING">UPCOMING</option>
+              <option value="ARCHIVED">ARCHIVED</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Title</label>
+          <input id="edit-drop-title" type="text" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Date</label>
+            <input id="edit-drop-date" type="text" required placeholder="December 2026" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[12px]" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Location</label>
+            <input id="edit-drop-location" type="text" required placeholder="Lampung" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#6B6B6B] mb-1">Batch Notes & Description</label>
+          <textarea id="edit-drop-desc" rows="2" required class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 text-[13px]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E5E3]">
+          <button type="button" onclick="closeDropEditorModal()" class="rounded-full border border-[#E5E5E3] px-4 py-2 text-[12px] font-medium text-[#6B6B6B] cursor-pointer">Cancel</button>
+          <button type="submit" class="rounded-full bg-[#111111] px-5 py-2 text-[12px] font-medium text-white cursor-pointer">Save Drop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION BANNER
+  ====================================================================== -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-[#111111] px-5 py-3 text-[12px] font-medium text-white shadow-xl border border-white/10">
+    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Synced to Firebase Firestore</span>
+  </div>
+
+  <!-- =====================================================================
+       FIREBASE CLOUD PERSISTENCE & GOOGLE AUTHENTICATION ENGINE
+  ====================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      getDocs,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'xeronoidclothes-com';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : { apiKey: "demo-key", authDomain: "xeronoidclothes.firebaseapp.com", projectId: "xeronoidclothes" };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const pubCol = (name) => collection(db, 'artifacts', appId, 'public', 'data', name);
+    const pubDoc = (colName, docId) => doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+
+    // Default Seed Data (Harga sama rata Rp 100.000 & Lokasi Lampung)
+    const SEED_HERO = {
+      eyebrow: 'XERONOID',
+      wordmark: 'XERONOID',
+      dropLabel: '',
+      headline: 'Welcome to Xeronoid',
+      subheadline: 'Xeronoid is a premium, futuristic streetwear brand designed for highly mobile young people, offering both comfort and an effortless, edgy style.',
+      ctaText: 'Buy Now',
+      panels: [
+        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1507680434567-5739c80be1ac?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85'
+      ]
+    };
+
+    const SEED_PRODUCTS = [
+      {
+        id: 'xnrd-01',
+        code: 'XNRD-01',
+        name: 'Boxy Heavyweight Hoodie',
+        category: 'Outerwear',
+        priceIDR: 100000,
+        gsm: '480 GSM',
+        batch: 'Batch 01 / 150',
+        description: 'Double-lined structured hood, zero-drawcord clean neckline, dropped shoulder seams with natural boxy drape.',
+        image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85',
+        stock: { S: 12, M: 18, L: 20, XL: 10 }
+      },
+      {
+        id: 'xnrd-02',
+        code: 'XNRD-02',
+        name: 'Articulated 8-Pocket Cargo Denim',
+        category: 'Bottoms',
+        priceIDR: 100000,
+        gsm: '14.5 OZ',
+        batch: 'Batch 01 / 120',
+        description: 'Wide-leg stacked silhouette with darted knee articulation and gusseted bellow cargo pockets.',
+        image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85',
+        stock: { S: 8, M: 14, L: 12, XL: 6 }
+      },
+      {
+        id: 'xnrd-03',
+        code: 'XNRD-03',
+        name: 'Signal Green Architectural Crewneck',
+        category: 'Tops',
+        priceIDR: 100000,
+        gsm: '460 GSM',
+        batch: 'Batch 01 / 150',
+        description: 'Cropped torso geometry paired with voluminous sleeves and 2x2 heavyweight elastane rib collar.',
+        image: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85',
+        stock: { S: 10, M: 16, L: 15, XL: 8 }
+      },
+      {
+        id: 'xnrd-04',
+        code: 'XNRD-04',
+        name: 'Monolith 3L Tech Shell Jacket',
+        category: 'Outerwear',
+        priceIDR: 100000,
+        gsm: '3L 290G',
+        batch: 'Batch 01 / 80',
+        description: 'Weather-sealed matte ripstop nylon shell with ergonomic storm placket and YKK AquaGuard hardware.',
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85',
+        stock: { S: 4, M: 8, L: 7, XL: 3 }
+      },
+      {
+        id: 'xnrd-05',
+        code: 'XNRD-05',
+        name: 'Cement Cropped Box-Fit Tee',
+        category: 'Tops',
+        priceIDR: 100000,
+        gsm: '320 GSM',
+        batch: 'Batch 01 / 200',
+        description: 'Dry-hand compact-spun cotton jersey with 3cm thick mock-rib collar and tonal chest coordinates.',
+        image: 'https://images.unsplash.com/photo-1507680434567-5739c80be1ac?auto=format&fit=crop&w=900&q=85',
+        stock: { S: 18, M: 25, L: 24, XL: 15 }
+      },
+      {
+        id: 'xnrd-06',
+        code: 'XNRD-06',
+        name: 'Merino Fisherman Rib Beanie',
+        category: 'Accessories',
+        priceIDR: 100000,
+        gsm: '1X1 KNIT',
+        batch: 'Batch 01 / 150',
+        description: 'Shallow architectural crown beanie knit in dense cotton-merino blend with micro steel XERONOID tag.',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85',
+        stock: { S: 14, M: 20, L: 20, XL: 12 }
+      }
+    ];
+
+    const SEED_LOOKBOOK = [
+      {
+        id: 'lb-01',
+        title: 'Enggal Brutalist Study 01',
+        caption: 'Monolith 3L Tech Shell layered over wide-leg articulated 8-pocket cargo denim.',
+        location: 'Enggal, Bandar Lampung',
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85',
+        featuredCode: 'XNRD-04'
+      },
+      {
+        id: 'lb-02',
+        title: 'Pahoman Chroma Study 02',
+        caption: '460GSM Signal Green Loopback Crewneck paired with micro steel fisherman rib beanie.',
+        location: 'Pahoman, Bandar Lampung',
+        image: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1000&q=85',
+        featuredCode: 'XNRD-03'
+      },
+      {
+        id: 'lb-03',
+        title: 'Daylight Concrete Drape 03',
+        caption: '480GSM Optic White Double-Lined Hoodie cut with dropped architectural shoulders.',
+        location: 'Teluk Betung Studio, Lampung',
+        image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85',
+        featuredCode: 'XNRD-01'
+      }
+    ];
+
+    const SEED_DROPS = [
+      {
+        id: 'drop-01',
+        number: 'Drop 01',
+        title: 'Architectural Heavyweight Core',
+        status: 'LIVE',
+        date: 'December 2026',
+        location: 'Lampung',
+        description: 'Live — Dispatched Same Day from Lampung. Numbered batches in 480GSM fleece, 14.5oz cargo denim, and 3L matte shell. All items Rp 100.000.'
+      }
+    ];
+
+    let currentUser = null;
+    let fallbackGoogleUser = null;
+    let userExplicitlyLoggedIn = false;
+    let isAdminAuthorized = false;
+    let adminPortalRequested = false;
+    let state = {
+      hero: { ...SEED_HERO },
+      products: [...SEED_PRODUCTS],
+      lookbook: [...SEED_LOOKBOOK],
+      drops: [...SEED_DROPS],
+      orders: [],
+      security: { ownerEmail: 'owner@xeronoidclothes.com', ownerPin: '', ownerUid: '' }
+    };
+
+    let currentCategory = 'All';
+    let selectedCardSizes = {};
+    let bag = [];
+
+    function formatMoney(amountIDR) {
+      const val = Number(amountIDR) || 0;
+      return val === 0 ? '0' : 'Rp ' + val.toLocaleString('id-ID');
+    }
+
+    function getTotalStock(product) {
+      if (!product || !product.stock) return 0;
+      return Object.values(product.stock).reduce((acc, n) => acc + (Number(n) || 0), 0);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const label = document.getElementById('toast-message');
+      if (!banner || !label) return;
+      label.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3200);
+    }
+
+    function isEmbeddedSandbox() {
+      try {
+        return window.self !== window.top || window.location.protocol === 'blob:' || window.location.protocol === 'about:';
+      } catch (_) {
+        return true;
+      }
+    }
+
+    function getEffectiveUser() {
+      if (!userExplicitlyLoggedIn) return null;
+      if (fallbackGoogleUser) return fallbackGoogleUser;
+      if (currentUser && !currentUser.isAnonymous && currentUser.email) return currentUser;
+      return null;
+    }
+
+    function updateUserAuthUI() {
+      const activeUser = getEffectiveUser();
+      const loginBtn = document.getElementById('nav-google-login-btn');
+      const profileWrapper = document.getElementById('nav-user-profile-wrapper');
+      const cmsBtn = document.getElementById('dropdown-cms-btn');
+
+      if (activeUser) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (profileWrapper) profileWrapper.classList.remove('hidden');
+
+        const displayName = activeUser.displayName || activeUser.email.split('@')[0];
+        const avatarUrl = activeUser.photoURL || `https://placehold.co/80x80/111111/FFFFFF?text=${encodeURIComponent(displayName.charAt(0).toUpperCase())}`;
+
+        const navName = document.getElementById('nav-user-name');
+        const navAvatar = document.getElementById('nav-user-avatar');
+        const dropFull = document.getElementById('dropdown-user-fullname');
+        const dropEmail = document.getElementById('dropdown-user-email');
+
+        if (navName) navName.textContent = displayName;
+        if (navAvatar) navAvatar.src = avatarUrl;
+        if (dropFull) dropFull.textContent = displayName;
+        if (dropEmail) dropEmail.textContent = activeUser.email;
+
+        if (cmsBtn) {
+          if (isAdminAuthorized) {
+            cmsBtn.classList.remove('hidden');
+          } else {
+            cmsBtn.classList.add('hidden');
+          }
+        }
+      } else {
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (profileWrapper) profileWrapper.classList.add('hidden');
+        if (cmsBtn) cmsBtn.classList.add('hidden');
+      }
+    }
+
+    window.toggleUserDropdown = function() {
+      const menu = document.getElementById('user-account-dropdown');
+      if (menu) menu.classList.toggle('hidden');
+    };
+
+    window.closeAdminAuthModal = function() {
+      const modal = document.getElementById('admin-auth-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    };
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('nav-user-profile-wrapper');
+      const menu = document.getElementById('user-account-dropdown');
+      if (wrapper && menu && !wrapper.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    async function bootFirebaseApp() {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        try {
+          await signInAnonymously(auth);
+        } catch (anonErr) {
+          console.warn('Offline/Preview mode active:', anonErr.message);
+        }
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        evaluateAdminAccess();
+        updateUserAuthUI();
+        if (user) {
+          await seedDefaultCloudData(false);
+          attachFirestoreListeners();
+        }
+      });
+
+      if (window.location.hash === '#admin') {
+        setTimeout(() => openAdminPortal(), 350);
+      }
+    }
+
+    window.seedDefaultCloudData = async function(force = false) {
+      if (!currentUser) return;
+      try {
+        const heroRef = pubDoc('xenoroid_config', 'hero');
+        const heroSnap = await getDoc(heroRef);
+        if (force || !heroSnap.exists()) {
+          await setDoc(heroRef, SEED_HERO);
+        }
+
+        const prodSnap = await getDocs(pubCol('xenoroid_products'));
+        if (force || prodSnap.empty) {
+          for (const p of SEED_PRODUCTS) {
+            await setDoc(pubDoc('xenoroid_products', p.id), p);
+          }
+        }
+
+        const lbSnap = await getDocs(pubCol('xenoroid_lookbook'));
+        if (force || lbSnap.empty) {
+          for (const l of SEED_LOOKBOOK) {
+            await setDoc(pubDoc('xenoroid_lookbook', l.id), l);
+          }
+        }
+
+        const dropSnap = await getDocs(pubCol('xenoroid_drops'));
+        if (force || dropSnap.empty) {
+          for (const d of SEED_DROPS) {
+            await setDoc(pubDoc('xenoroid_drops', d.id), d);
+          }
+        }
+
+        if (force) {
+          showToast('Data default Drop 01 (Lampung · Rp 100.000) berhasil dimuat ulang!');
+        }
+      } catch (err) {
+        console.warn('Seed check:', err.message);
+      }
+    };
+
+    function attachFirestoreListeners() {
+      onSnapshot(pubDoc('xenoroid_config', 'hero'), (snap) => {
+        if (snap.exists()) {
+          state.hero = { ...SEED_HERO, ...snap.data() };
+          renderStorefrontHero();
+          if (isAdminAuthorized) renderAllCMS();
+        }
+      }, (err) => console.warn('Hero listener:', err.message));
+
+      onSnapshot(pubCol('xenoroid_products'), (snap) => {
+        if (!snap.empty) {
+          state.products = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (a.code || '').localeCompare(b.code || ''));
+          renderStorefrontHero();
+          renderStorefrontCatalog();
+          renderBag();
+          if (isAdminAuthorized) renderAllCMS();
+        }
+      }, (err) => console.warn('Products listener:', err.message));
+
+      onSnapshot(pubCol('xenoroid_lookbook'), (snap) => {
+        if (!snap.empty) {
+          state.lookbook = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderStorefrontLookbook();
+          if (isAdminAuthorized) renderAllCMS();
+        }
+      }, (err) => console.warn('Lookbook listener:', err.message));
+
+      onSnapshot(pubCol('xenoroid_drops'), (snap) => {
+        if (!snap.empty) {
+          state.drops = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderStorefrontDrops();
+          if (isAdminAuthorized) renderAllCMS();
+        }
+      }, (err) => console.warn('Drops listener:', err.message));
+
+      onSnapshot(pubCol('xenoroid_orders'), (snap) => {
+        state.orders = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+        if (isAdminAuthorized) renderAllCMS();
+      }, (err) => console.warn('Orders listener:', err.message));
+
+      onSnapshot(pubDoc('xenoroid_config', 'security'), (snap) => {
+        if (snap.exists() && snap.data().ownerEmail) {
+          state.security = snap.data();
+          const emailInput = document.getElementById('sec-owner-email');
+          const pinInput = document.getElementById('sec-owner-pin');
+          if (emailInput) emailInput.value = state.security.ownerEmail || '';
+          if (pinInput) pinInput.value = state.security.ownerPin || '';
+          evaluateAdminAccess();
+          updateUserAuthUI();
+        }
+      }, (err) => console.warn('Security listener:', err.message));
+    }
+
+    function evaluateAdminAccess() {
+      const activeUser = getEffectiveUser();
+      const secEmail = (state.security.ownerEmail || 'owner@xeronoidclothes.com').trim().toLowerCase();
+      if (activeUser && activeUser.email && secEmail) {
+        const userEmail = activeUser.email.trim().toLowerCase();
+        isAdminAuthorized = (userEmail === secEmail);
+        if (isAdminAuthorized) {
+          const cmsEmail = document.getElementById('cms-admin-email');
+          const cmsAvatar = document.getElementById('cms-admin-avatar');
+          if (cmsEmail) cmsEmail.textContent = activeUser.email;
+          if (cmsAvatar && activeUser.photoURL) cmsAvatar.src = activeUser.photoURL;
+        }
+      } else {
+        isAdminAuthorized = false;
+      }
+    }
+
+    async function claimOwnerIfUnset(user) {
+      if (!user || !user.email) return;
+      try {
+        const secRef = pubDoc('xenoroid_config', 'security');
+        const snap = await getDoc(secRef);
+        const existing = snap.exists() ? snap.data() : {};
+        if (!existing.ownerEmail || existing.ownerEmail === 'owner@xeronoidclothes.com') {
+          const payload = {
+            ownerEmail: user.email.trim(),
+            ownerUid: user.uid || 'google-owner',
+            ownerPin: existing.ownerPin || ''
+          };
+          await setDoc(secRef, payload);
+          state.security = payload;
+        }
+      } catch (err) {
+        console.warn('Owner claim check:', err.message);
+      }
+    }
+
+    window.openAdminPortal = function() {
+      adminPortalRequested = true;
+      evaluateAdminAccess();
+      if (isAdminAuthorized) {
+        switchAppView('cms');
+      } else {
+        const activeUser = getEffectiveUser();
+        if (activeUser && activeUser.email) {
+          showToast('Akses ditolak: Admin Portal (Studio CMS) hanya dapat diakses oleh Owner.');
+          return;
+        }
+        document.getElementById('auth-error-box').classList.add('hidden');
+        const modal = document.getElementById('admin-auth-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    };
+
+    // =========================================================================
+    // GOOGLE ACCOUNT CHOOSER (1-CLICK PICKER)
+    // =========================================================================
+    window.openGoogleChooserModal = function(isOwnerGate = false) {
+      adminPortalRequested = isOwnerGate;
+      const ownerPresetBtn = document.getElementById('chooser-owner-preset-btn');
+      const ownerEmailLabel = document.getElementById('chooser-owner-email-label');
+      if (ownerPresetBtn && ownerEmailLabel) {
+        if (isOwnerGate) {
+          ownerEmailLabel.textContent = state.security.ownerEmail || 'owner@xeronoidclothes.com';
+          ownerPresetBtn.classList.remove('hidden');
+        } else {
+          ownerPresetBtn.classList.add('hidden');
+        }
+      }
+      const modal = document.getElementById('google-chooser-modal');
+      modal.classList.remove('hidden');
+    };
+
+    window.closeGoogleChooserModal = function() {
+      const modal = document.getElementById('google-chooser-modal');
+      modal.classList.add('hidden');
+    };
+
+    window.completeGoogleChooserSelection = async function(name, email) {
+      closeGoogleChooserModal();
+      const cleanEmail = (email || '').trim().toLowerCase();
+      const cleanName = (name || cleanEmail.split('@')[0] || 'Member').trim();
+      userExplicitlyLoggedIn = true;
+      fallbackGoogleUser = {
+        uid: 'google-' + cleanEmail.replace(/[^a-z0-9]/g, ''),
+        displayName: cleanName,
+        email: cleanEmail,
+        photoURL: `https://placehold.co/80x80/111111/FFFFFF?text=${encodeURIComponent(cleanName.charAt(0).toUpperCase())}`
+      };
+
+      if (adminPortalRequested) {
+        await claimOwnerIfUnset(fallbackGoogleUser);
+      }
+
+      evaluateAdminAccess();
+      updateUserAuthUI();
+
+      if (adminPortalRequested && isAdminAuthorized) {
+        adminPortalRequested = false;
+        closeAdminAuthModal();
+        switchAppView('cms');
+        showToast('Selamat datang di Xeronoid Studio CMS, Owner!');
+      } else if (adminPortalRequested && !isAdminAuthorized) {
+        adminPortalRequested = false;
+        showToast('Akses ditolak: Akun ini bukan Owner terdaftar.');
+      } else {
+        showToast(`Masuk sebagai ${cleanName} (${cleanEmail})`);
+      }
+    };
+
+    window.submitCustomGoogleChooser = async function(e) {
+      e.preventDefault();
+      const input = document.getElementById('chooser-custom-email');
+      const email = (input.value || '').trim();
+      if (!email || !email.includes('@')) return;
+      const namePart = email.split('@')[0].replace(/[._-]+/g, ' ');
+      const titleName = namePart.replace(/\b\w/g, (l) => l.toUpperCase());
+      input.value = '';
+      await completeGoogleChooserSelection(titleName, email);
+    };
+
+    window.triggerDirectGoogleSignIn = async function(isOwnerGate = false) {
+      adminPortalRequested = isOwnerGate;
+      if (isEmbeddedSandbox()) {
+        openGoogleChooserModal(isOwnerGate);
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await signInWithPopup(auth, provider);
+        if (result && result.user) {
+          userExplicitlyLoggedIn = true;
+          fallbackGoogleUser = null;
+          if (isOwnerGate) {
+            await claimOwnerIfUnset(result.user);
+          }
+          evaluateAdminAccess();
+          updateUserAuthUI();
+          if (isOwnerGate && isAdminAuthorized) {
+            closeAdminAuthModal();
+            switchAppView('cms');
+            showToast('Login Owner berhasil.');
+          } else {
+            showToast(`Selamat datang, ${result.user.displayName || result.user.email}!`);
+          }
+        }
+      } catch (err) {
+        if (err && err.code === 'auth/popup-closed-by-user') return;
+        openGoogleChooserModal(isOwnerGate);
+      }
+    };
+
+    window.handleGoogleSignOut = async function() {
+      userExplicitlyLoggedIn = false;
+      fallbackGoogleUser = null;
+      isAdminAuthorized = false;
+      try {
+        await signOut(auth);
+        await signInAnonymously(auth);
+      } catch (_) {}
+      updateUserAuthUI();
+      switchAppView('storefront');
+      showToast('Anda telah keluar dari akun.');
+    };
+
+    // =========================================================================
+    // VIEW SWITCHING & STOREFRONT RENDERERS
+    // =========================================================================
+    window.switchAppView = function(view) {
+      const sf = document.getElementById('storefront-view');
+      const cms = document.getElementById('cms-view');
+      if (view === 'cms') {
+        if (!isAdminAuthorized) {
+          showToast('Akses ditolak: Hanya Owner yang dapat mengakses Studio CMS.');
+          return;
+        }
+        sf.classList.add('hidden');
+        cms.classList.remove('hidden');
+        cms.classList.add('flex');
+        renderAllCMS();
+      } else {
+        cms.classList.add('hidden');
+        cms.classList.remove('flex');
+        sf.classList.remove('hidden');
+      }
+    };
+
+    function renderStorefrontHero() {
+      const h = state.hero;
+      const eyebrowEl = document.getElementById('hero-eyebrow');
+      const wordmarkEl = document.getElementById('hero-wordmark');
+      const dropLabelEl = document.getElementById('hero-droplabel');
+      const headlineEl = document.getElementById('hero-headline');
+      const subEl = document.getElementById('hero-subheadline');
+      const ctaEl = document.getElementById('hero-cta-text');
+      const gridEl = document.getElementById('hero-panoramic-grid');
+
+      if (eyebrowEl) eyebrowEl.textContent = h.eyebrow || 'XERONOID';
+      if (wordmarkEl) wordmarkEl.textContent = h.wordmark || 'XERONOID';
+      if (dropLabelEl) {
+        if (h.dropLabel && h.dropLabel.trim()) {
+          dropLabelEl.textContent = h.dropLabel;
+          dropLabelEl.classList.remove('hidden');
+        } else {
+          dropLabelEl.classList.add('hidden');
+        }
+      }
+      if (headlineEl) headlineEl.textContent = h.headline || 'Welcome to Xeronoid';
+      if (subEl) subEl.textContent = h.subheadline || '';
+      if (ctaEl) ctaEl.textContent = h.ctaText || 'Buy Now';
+
+      if (gridEl) {
+        const panels = (h.panels && h.panels.length >= 7) ? h.panels : SEED_HERO.panels;
+        gridEl.innerHTML = panels.slice(0, 7).map((url, idx) => `
+          <div class="panoramic-panel rounded-xl sm:rounded-2xl bg-[#EAEAEA] ${idx > 2 ? 'hidden sm:block' : ''}">
+            <img src="${url}" alt="Xeronoid Look ${idx + 1}" loading="eager" class="h-full w-full object-cover" />
+          </div>
+        `).join('');
+      }
+    }
+
+    window.filterCatalogCategory = function(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill rounded-full bg-[#111111] px-4 py-1.5 text-[12px] font-medium text-white transition-colors cursor-pointer';
+        } else {
+          btn.className = 'cat-pill rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors cursor-pointer';
+        }
+      });
+      renderStorefrontCatalog();
+    };
+
+    function renderStorefrontCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      if (!grid) return;
+      const items = currentCategory === 'All'
+        ? state.products
+        : state.products.filter((p) => p.category === currentCategory);
+
+      grid.innerHTML = items.map((p) => {
+        const totalStock = getTotalStock(p);
+        const activeSize = selectedCardSizes[p.id] || 'M';
+        const sizes = ['S', 'M', 'L', 'XL'];
+
+        return `
+          <article class="group flex flex-col justify-between rounded-2xl border border-[#E5E5E3] bg-white p-4 transition-all hover:border-[#111111]">
+            <div>
+              <div onclick="openQuickView('${p.id}')" class="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl bg-[#EAEAEA] cursor-pointer">
+                <img src="${p.image}" alt="${p.name}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-white/90 backdrop-blur px-2.5 py-1 font-mono text-[10px] font-medium text-[#111111]">${p.code}</span>
+                  <span class="rounded-full bg-white/90 backdrop-blur px-2.5 py-1 font-mono text-[10px] text-[#6B6B6B]">${p.gsm}</span>
+                </div>
+                <span class="absolute bottom-3 right-3 rounded-full bg-[#111111]/85 px-2.5 py-1 font-mono text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  Quick Spec ↗
+                </span>
+              </div>
+
+              <div class="mt-4 flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">${p.category} · ${p.batch}</p>
+                  <h3 onclick="openQuickView('${p.id}')" class="mt-0.5 text-[16px] font-semibold text-[#111111] hover:underline cursor-pointer">${p.name}</h3>
+                </div>
+                <span class="font-mono text-[14px] font-semibold text-[#111111] shrink-0">${formatMoney(p.priceIDR)}</span>
+              </div>
+
+              <p class="mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-[#6B6B6B]">${p.description}</p>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-[#E5E5E3] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                ${sizes.map((sz) => {
+                  const szStock = Number(p.stock?.[sz] || 0);
+                  const isSel = activeSize === sz;
+                  return `
+                    <button
+                      type="button"
+                      ${szStock <= 0 ? 'disabled' : ''}
+                      onclick="selectCardSize('${p.id}', '${sz}')"
+                      class="h-7 w-7 rounded-lg font-mono text-[11px] font-medium transition-colors ${
+                        szStock <= 0
+                          ? 'bg-[#F7F7F5] text-neutral-300 line-through cursor-not-allowed'
+                          : isSel
+                            ? 'bg-[#111111] text-white cursor-pointer'
+                            : 'bg-[#F7F7F5] text-[#111111] hover:bg-[#E5E5E3] cursor-pointer'
+                      }"
+                    >${sz}</button>
+                  `;
+                }).join('')}
+              </div>
+
+              <button
+                type="button"
+                ${totalStock <= 0 ? 'disabled' : ''}
+                onclick="addToBag('${p.id}', '${activeSize}')"
+                class="rounded-full bg-[#111111] px-4 py-1.5 text-[12px] font-medium text-white hover:bg-[#242424] disabled:opacity-40 transition-colors cursor-pointer"
+              >
+                ${totalStock <= 0 ? 'Sold Out' : '+ Add'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.selectCardSize = function(prodId, size) {
+      selectedCardSizes[prodId] = size;
+      renderStorefrontCatalog();
+    };
+
+    function renderStorefrontLookbook() {
+      const grid = document.getElementById('lookbook-grid');
+      if (!grid) return;
+      grid.innerHTML = state.lookbook.map((item) => `
+        <article class="group overflow-hidden rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5]">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-[#EAEAEA]">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">
+              <span>${item.location}</span>
+              <span class="rounded-full bg-white px-2.5 py-0.5 text-[#111111] border border-[#E5E5E3]">${item.featuredCode}</span>
+            </div>
+            <h3 class="mt-2 text-[17px] font-semibold text-[#111111]">${item.title}</h3>
+            <p class="mt-1.5 text-[12.5px] leading-relaxed text-[#6B6B6B]">${item.caption}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderStorefrontDrops() {
+      const list = document.getElementById('drops-list');
+      if (!list) return;
+      const visibleDrops = state.drops.filter((d) => d.id !== 'drop-02' && d.status !== 'UPCOMING');
+      list.innerHTML = visibleDrops.map((d) => `
+        <div class="rounded-2xl border border-[#E5E5E3] bg-white p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[12px] font-semibold text-[#111111]">${d.number} · ${d.location}</span>
+              <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">${d.status}</span>
+              <span class="font-mono text-[11px] text-[#6B6B6B]">${d.date}</span>
+            </div>
+            <h3 class="text-[19px] font-semibold text-[#111111]">${d.title}</h3>
+            <p class="text-[13px] text-[#6B6B6B] max-w-2xl">${d.description}</p>
+          </div>
+          <a href="#shop" class="shrink-0 inline-flex items-center justify-center rounded-full bg-[#111111] px-5 py-2.5 text-[12px] font-medium text-white hover:bg-[#242424]">
+            Browse Batch →
+          </a>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // SHOPPING BAG & CLOUD CHECKOUT
+    // =========================================================================
+    window.openBagDrawer = function() {
+      const container = document.getElementById('bag-drawer-container');
+      const backdrop = document.getElementById('bag-backdrop');
+      const panel = document.getElementById('bag-panel');
+      container.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+      renderBag();
+    };
+
+    window.closeBagDrawer = function() {
+      const container = document.getElementById('bag-drawer-container');
+      const backdrop = document.getElementById('bag-backdrop');
+      const panel = document.getElementById('bag-panel');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => container.classList.add('hidden'), 280);
+    };
+
+    window.addToBag = function(prodId, size = 'M') {
+      const prod = state.products.find((p) => p.id === prodId);
+      if (!prod) return;
+      const avail = Number(prod.stock?.[size] || 0);
+      if (avail <= 0) {
+        showToast(`Size ${size} habis.`);
+        return;
+      }
+      const existing = bag.find((item) => item.id === prodId && item.size === size);
+      if (existing) {
+        if (existing.qty < avail) {
+          existing.qty += 1;
+        } else {
+          showToast(`Maksimal stok size ${size} tercapai.`);
+          return;
+        }
+      } else {
+        bag.push({ id: prod.id, code: prod.code, name: prod.name, priceIDR: prod.priceIDR, image: prod.image, size, qty: 1 });
+      }
+      renderBag();
+      showToast(`${prod.name} (${size}) ditambahkan ke Bag.`);
+    };
+
+    window.updateBagQty = function(index, delta) {
+      if (!bag[index]) return;
+      bag[index].qty += delta;
+      if (bag[index].qty <= 0) {
+        bag.splice(index, 1);
+      }
+      renderBag();
+    };
+
+    function renderBag() {
+      const totalItems = bag.reduce((sum, i) => sum + i.qty, 0);
+      const totalIDR = bag.reduce((sum, i) => sum + i.priceIDR * i.qty, 0);
+
+      const navCount = document.getElementById('nav-bag-count');
+      const drawerCount = document.getElementById('drawer-bag-count');
+      const subEl = document.getElementById('bag-subtotal');
+      const listEl = document.getElementById('bag-items-list');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (navCount) navCount.textContent = String(totalItems);
+      if (drawerCount) drawerCount.textContent = String(totalItems);
+      if (subEl) subEl.textContent = totalItems === 0 ? '0' : formatMoney(totalIDR);
+      if (checkoutBtn) checkoutBtn.disabled = totalItems === 0;
+
+      if (!listEl) return;
+      if (bag.length === 0) {
+        listEl.innerHTML = `
+          <div class="flex h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-[#E5E5E3] bg-white p-6 text-center">
+            <p class="font-mono text-[12px] text-[#6B6B6B]">Shopping Bag kosong (0)</p>
+            <p class="mt-1 text-[12px] text-[#6B6B6B]">Pilih produk Drop 01 untuk melanjutkan checkout.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = bag.map((item, idx) => `
+        <div class="flex items-center gap-3.5 rounded-2xl border border-[#E5E5E3] bg-white p-3">
+          <img src="${item.image}" alt="${item.name}" class="h-16 w-16 rounded-xl object-cover bg-[#EAEAEA]" />
+          <div class="min-w-0 flex-1">
+            <p class="font-mono text-[10px] text-[#6B6B6B]">${item.code} · Size ${item.size}</p>
+            <h4 class="truncate text-[13.5px] font-semibold text-[#111111]">${item.name}</h4>
+            <p class="font-mono text-[12px] text-[#111111] mt-0.5">${formatMoney(item.priceIDR)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-[#F7F7F5] px-2 py-1">
+            <button type="button" onclick="updateBagQty(${idx}, -1)" class="h-5 w-5 text-xs font-bold cursor-pointer">−</button>
+            <span class="font-mono text-[11px] w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="updateBagQty(${idx}, 1)" class="h-5 w-5 text-xs font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.submitCloudCheckout = async function() {
+      if (bag.length === 0) return;
+      const name = document.getElementById('ship-name').value.trim();
+      const phone = document.getElementById('ship-phone').value.trim();
+      const email = document.getElementById('ship-email').value.trim();
+      const address = document.getElementById('ship-address').value.trim();
+      const city = document.getElementById('ship-city').value.trim();
+
+      if (!name || !phone || !email || !address || !city) {
+        showToast('Lengkapi seluruh detail pengiriman terlebih dahulu.');
+        return;
+      }
+
+      const totalIDR = bag.reduce((sum, i) => sum + i.priceIDR * i.qty, 0);
+      const orderNumber = 'XNRD-' + Math.floor(100000 + Math.random() * 900000);
+      const orderPayload = {
+        orderNumber,
+        customer: { name, phone, email, address, city },
+        items: [...bag],
+        totalIDR,
+        status: 'PENDING DISPATCH',
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        await setDoc(pubDoc('xenoroid_orders', orderNumber), orderPayload);
+      } catch (_) {
+        state.orders.unshift({ id: orderNumber, ...orderPayload });
+      }
+
+      bag = [];
+      renderBag();
+      closeBagDrawer();
+      showToast(`Order ${orderNumber} berhasil dibuat! Same-Day Dispatch Lampung.`);
+    };
+
+    // =========================================================================
+    // QUICK-VIEW MODAL
+    // =========================================================================
+    window.openQuickView = function(prodId) {
+      const p = state.products.find((item) => item.id === prodId);
+      if (!p) return;
+      let qvSize = selectedCardSizes[p.id] || 'M';
+
+      document.getElementById('qv-img').src = p.image;
+      document.getElementById('qv-batch').textContent = `${p.code} · ${p.batch}`;
+      document.getElementById('qv-gsm').textContent = p.gsm;
+      document.getElementById('qv-title').textContent = p.name;
+      document.getElementById('qv-price').textContent = formatMoney(p.priceIDR);
+      document.getElementById('qv-desc').textContent = p.description;
+      document.getElementById('qv-specs').textContent = `${p.gsm} Architectural Cut · Dispatched Same Day from Bandar Lampung`;
+
+      const renderQvSizes = () => {
+        document.getElementById('qv-sizes').innerHTML = ['S', 'M', 'L', 'XL'].map((sz) => {
+          const stockCount = Number(p.stock?.[sz] || 0);
+          const active = qvSize === sz;
+          return `
+            <button
+              type="button"
+              ${stockCount <= 0 ? 'disabled' : ''}
+              data-qv-size="${sz}"
+              class="rounded-xl border py-2 font-mono text-[12px] font-medium transition-colors ${
+                stockCount <= 0
+                  ? 'border-[#E5E5E3] bg-[#F7F7F5] text-neutral-300 line-through cursor-not-allowed'
+                  : active
+                    ? 'border-[#111111] bg-[#111111] text-white cursor-pointer'
+                    : 'border-[#E5E5E3] bg-white text-[#111111] hover:border-[#111111] cursor-pointer'
+              }"
+            >${sz} (${stockCount})</button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-qv-size]').forEach((btn) => {
+          btn.onclick = () => {
+            qvSize = btn.dataset.qvSize;
+            renderQvSizes();
+          };
+        });
+      };
+
+      renderQvSizes();
+      document.getElementById('qv-add-btn').onclick = () => {
+        addToBag(p.id, qvSize);
+        closeQuickView();
+      };
+
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeQuickView = function() {
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // =========================================================================
+    // STUDIO CMS MODULES (OWNER-ONLY)
+    // =========================================================================
+    window.switchCMSTab = function(tabName) {
+      document.querySelectorAll('.cms-module').forEach((el) => el.classList.add('hidden'));
+      const activePanel = document.getElementById('cms-panel-' + tabName);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.cms-nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'cms-nav-btn shrink-0 flex items-center justify-between rounded-xl bg-[#111111] px-3.5 py-2.5 text-[12.5px] font-medium text-white transition-colors cursor-pointer';
+        } else {
+          btn.className = 'cms-nav-btn shrink-0 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium text-[#6B6B6B] hover:bg-[#F7F7F5] hover:text-[#111111] transition-colors cursor-pointer';
+        }
+      });
+    };
+
+    function renderAllCMS() {
+      document.getElementById('cms-badge-products').textContent = String(state.products.length);
+      document.getElementById('cms-badge-orders').textContent = String(state.orders.length);
+
+      const totalUnits = state.products.reduce((s, p) => s + getTotalStock(p), 0);
+      const totalRevenue = state.orders.reduce((s, o) => s + (Number(o.totalIDR) || 0), 0);
+
+      document.getElementById('cms-kpi-grid').innerHTML = `
+        <div class="rounded-2xl border border-[#E5E5E3] bg-white p-5">
+          <p class="font-mono text-[10px] uppercase text-[#6B6B6B]">Active Batch SKUs</p>
+          <p class="mt-2 text-[26px] font-semibold text-[#111111]">${state.products.length}</p>
+        </div>
+        <div class="rounded-2xl border border-[#E5E5E3] bg-white p-5">
+          <p class="font-mono text-[10px] uppercase text-[#6B6B6B]">Total Garment Units</p>
+          <p class="mt-2 text-[26px] font-semibold text-[#111111]">${totalUnits}</p>
+        </div>
+        <div class="rounded-2xl border border-[#E5E5E3] bg-white p-5">
+          <p class="font-mono text-[10px] uppercase text-[#6B6B6B]">Cloud Orders</p>
+          <p class="mt-2 text-[26px] font-semibold text-[#111111]">${state.orders.length}</p>
+        </div>
+        <div class="rounded-2xl border border-[#E5E5E3] bg-white p-5">
+          <p class="font-mono text-[10px] uppercase text-[#6B6B6B]">Gross Revenue (IDR)</p>
+          <p class="mt-2 text-[22px] font-mono font-semibold text-[#111111]">${formatMoney(totalRevenue)}</p>
+        </div>
+      `;
+
+      // Hero editor fields
+      document.getElementById('cms-hero-eyebrow').value = state.hero.eyebrow || '';
+      document.getElementById('cms-hero-wordmark').value = state.hero.wordmark || '';
+      document.getElementById('cms-hero-droplabel').value = state.hero.dropLabel || '';
+      document.getElementById('cms-hero-headline').value = state.hero.headline || '';
+      document.getElementById('cms-hero-cta').value = state.hero.ctaText || '';
+      document.getElementById('cms-hero-subheadline').value = state.hero.subheadline || '';
+
+      const panels = state.hero.panels || SEED_HERO.panels;
+      document.getElementById('cms-hero-mini-arch').innerHTML = panels.slice(0, 7).map((u) => `
+        <div class="overflow-hidden rounded-lg bg-[#EAEAEA]"><img src="${u}" class="h-full w-full object-cover" /></div>
+      `).join('');
+
+      document.getElementById('cms-hero-panels-inputs').innerHTML = panels.slice(0, 7).map((u, i) => `
+        <div>
+          <label class="block font-mono text-[10px] text-[#6B6B6B] mb-1">Panel 0${i + 1} Image URL</label>
+          <input id="cms-panel-url-${i}" type="url" value="${u}" class="w-full rounded-xl border border-[#E5E5E3] bg-[#F7F7F5] px-3 py-2 font-mono text-[11.5px]" />
+        </div>
+      `).join('');
+
+      // Products table
+      document.getElementById('cms-products-tbody').innerHTML = state.products.map((p) => `
+        <tr>
+          <td class="px-5 py-3.5">
+            <div class="flex items-center gap-3">
+              <img src="${p.image}" class="h-11 w-11 rounded-lg object-cover bg-[#EAEAEA]" />
+              <div>
+                <p class="font-semibold text-[#111111]">${p.name}</p>
+                <p class="font-mono text-[11px] text-[#6B6B6B]">${p.code}</p>
+              </div>
+            </div>
+          </td>
+          <td class="px-5 py-3.5 font-mono text-[11.5px] text-[#6B6B6B]">${p.category} · ${p.gsm} · ${p.batch}</td>
+          <td class="px-5 py-3.5 font-mono font-semibold text-[#111111]">${formatMoney(p.priceIDR)}</td>
+          <td class="px-5 py-3.5 font-mono text-[11.5px]">S:${p.stock?.S || 0} M:${p.stock?.M || 0} L:${p.stock?.L || 0} XL:${p.stock?.XL || 0}</td>
+          <td class="px-5 py-3.5 text-right space-x-2">
+            <button type="button" onclick="openProductEditorModal('${p.id}')" class="rounded-lg border border-[#E5E5E3] px-3 py-1 font-mono text-[11px] hover:border-[#111111] cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteProductFromFirestore('${p.id}')" class="rounded-lg border border-red-200 px-3 py-1 font-mono text-[11px] text-red-600 hover:bg-red-50 cursor-pointer">Del</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Lookbook CMS
+      document.getElementById('cms-lookbook-grid').innerHTML = state.lookbook.map((lb) => `
+        <div class="rounded-2xl border border-[#E5E5E3] bg-white overflow-hidden">
+          <img src="${lb.image}" class="h-48 w-full object-cover" />
+          <div class="p-4">
+            <p class="font-mono text-[10px] text-[#6B6B6B]">${lb.location} · ${lb.featuredCode}</p>
+            <h4 class="font-semibold text-[#111111] mt-1">${lb.title}</h4>
+            <div class="mt-3 flex gap-2">
+              <button type="button" onclick="openLookbookEditorModal('${lb.id}')" class="rounded-lg border border-[#E5E5E3] px-3 py-1 font-mono text-[11px] cursor-pointer">Edit</button>
+              <button type="button" onclick="deleteLookbookFromFirestore('${lb.id}')" class="rounded-lg border border-red-200 px-3 py-1 font-mono text-[11px] text-red-600 cursor-pointer">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Drops CMS
+      document.getElementById('cms-drops-list').innerHTML = state.drops.map((d) => `
+        <div class="rounded-2xl border border-[#E5E5E3] bg-white p-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-[11px] font-semibold text-[#111111]">${d.number} · ${d.status} · ${d.date}</span>
+            <h4 class="text-[16px] font-semibold text-[#111111]">${d.title}</h4>
+            <p class="text-[12.5px] text-[#6B6B6B]">${d.description}</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="openDropEditorModal('${d.id}')" class="rounded-lg border border-[#E5E5E3] px-3 py-1.5 font-mono text-[11px] cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteDropFromFirestore('${d.id}')" class="rounded-lg border border-red-200 px-3 py-1.5 font-mono text-[11px] text-red-600 cursor-pointer">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Orders CMS
+      const ordersRows = state.orders.length === 0
+        ? `<tr><td colspan="5" class="px-6 py-8 text-center font-mono text-[12px] text-[#6B6B6B]">Belum ada order masuk.</td></tr>`
+        : state.orders.map((o) => `
+            <tr>
+              <td class="px-6 py-3.5 font-mono font-semibold text-[#111111]">${o.orderNumber}</td>
+              <td class="px-6 py-3.5">${o.customer?.name || '-'} (${o.customer?.city || '-'})</td>
+              <td class="px-6 py-3.5 font-mono text-[11px]">${(o.items || []).map((i) => `${i.code}(${i.size})x${i.qty}`).join(', ')}</td>
+              <td class="px-6 py-3.5 font-mono font-semibold">${formatMoney(o.totalIDR)}</td>
+              <td class="px-6 py-3.5"><span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] text-emerald-800">${o.status}</span></td>
+            </tr>
+          `).join('');
+      document.getElementById('cms-overview-orders-body').innerHTML = ordersRows;
+      document.getElementById('cms-orders-list').innerHTML = state.orders.length === 0
+        ? `<div class="rounded-2xl border border-[#E5E5E3] bg-white p-8 text-center font-mono text-[12px] text-[#6B6B6B]">Belum ada pesanan pelanggan.</div>`
+        : state.orders.map((o) => `
+            <div class="rounded-2xl border border-[#E5E5E3] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="font-mono text-[12px] font-semibold text-[#111111]">${o.orderNumber} · ${formatMoney(o.totalIDR)}</p>
+                <p class="text-[13px] text-[#111111] mt-1">${o.customer?.name} · ${o.customer?.phone} · ${o.customer?.address}, ${o.customer?.city}</p>
+                <p class="font-mono text-[11px] text-[#6B6B6B] mt-1">${(o.items || []).map((i) => `${i.name} [${i.size}] ×${i.qty}`).join(' | ')}</p>
+              </div>
+              <button type="button" onclick="markOrderDispatched('${o.id}')" class="rounded-full bg-[#111111] px-4 py-2 font-mono text-[11px] text-white cursor-pointer">
+                ${o.status === 'DISPATCHED' ? '✓ Dispatched' : 'Mark Dispatched'}
+              </button>
+            </div>
+          `).join('');
+    }
+
+    window.saveHeroToFirestore = async function() {
+      const panels = [];
+      for (let i = 0; i < 7; i++) {
+        panels.push(document.getElementById(`cms-panel-url-${i}`)?.value.trim() || SEED_HERO.panels[i]);
+      }
+      const updated = {
+        eyebrow: document.getElementById('cms-hero-eyebrow').value.trim(),
+        wordmark: document.getElementById('cms-hero-wordmark').value.trim(),
+        dropLabel: document.getElementById('cms-hero-droplabel').value.trim(),
+        headline: document.getElementById('cms-hero-headline').value.trim(),
+        subheadline: document.getElementById('cms-hero-subheadline').value.trim(),
+        ctaText: document.getElementById('cms-hero-cta').value.trim(),
+        panels
+      };
+      state.hero = updated;
+      renderStorefrontHero();
+      renderAllCMS();
+      try { await setDoc(pubDoc('xenoroid_config', 'hero'), updated); } catch (_) {}
+      showToast('Hero & 7-Panel Arch berhasil dipublikasikan!');
+    };
+
+    window.openProductEditorModal = function(prodId = null) {
+      const p = prodId ? state.products.find((item) => item.id === prodId) : null;
+      document.getElementById('cms-prod-modal-title').textContent = p ? `Edit ${p.code}` : 'Add New Batch Item';
+      document.getElementById('edit-prod-id').value = p ? p.id : '';
+      document.getElementById('edit-prod-code').value = p ? p.code : 'XNRD-0' + (state.products.length + 1);
+      document.getElementById('edit-prod-name').value = p ? p.name : '';
+      document.getElementById('edit-prod-cat').value = p ? p.category : 'Outerwear';
+      document.getElementById('edit-prod-gsm').value = p ? p.gsm : '480 GSM';
+      document.getElementById('edit-prod-batch').value = p ? p.batch : 'Batch 01 / 150';
+      document.getElementById('edit-prod-idr').value = p ? p.priceIDR : 100000;
+      document.getElementById('edit-prod-img').value = p ? p.image : SEED_PRODUCTS[0].image;
+      document.getElementById('edit-stock-S').value = p ? (p.stock?.S ?? 10) : 10;
+      document.getElementById('edit-stock-M').value = p ? (p.stock?.M ?? 15) : 15;
+      document.getElementById('edit-stock-L').value = p ? (p.stock?.L ?? 15) : 15;
+      document.getElementById('edit-stock-XL').value = p ? (p.stock?.XL ?? 8) : 8;
+      document.getElementById('edit-prod-desc').value = p ? p.description : '';
+      const modal = document.getElementById('cms-product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeProductEditorModal = function() {
+      const modal = document.getElementById('cms-product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveProductToFirestore = async function(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('edit-prod-id').value.trim();
+      const code = document.getElementById('edit-prod-code').value.trim();
+      const id = existingId || code.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const payload = {
+        id,
+        code,
+        name: document.getElementById('edit-prod-name').value.trim(),
+        category: document.getElementById('edit-prod-cat').value,
+        gsm: document.getElementById('edit-prod-gsm').value.trim(),
+        batch: document.getElementById('edit-prod-batch').value.trim(),
+        priceIDR: Number(document.getElementById('edit-prod-idr').value) || 100000,
+        image: document.getElementById('edit-prod-img').value.trim(),
+        stock: {
+          S: Number(document.getElementById('edit-stock-S').value) || 0,
+          M: Number(document.getElementById('edit-stock-M').value) || 0,
+          L: Number(document.getElementById('edit-stock-L').value) || 0,
+          XL: Number(document.getElementById('edit-stock-XL').value) || 0
+        },
+        description: document.getElementById('edit-prod-desc').value.trim()
+      };
+      const idx = state.products.findIndex((x) => x.id === id);
+      if (idx >= 0) state.products[idx] = payload;
+      else state.products.push(payload);
+      renderStorefrontCatalog();
+      renderAllCMS();
+      closeProductEditorModal();
+      try { await setDoc(pubDoc('xenoroid_products', id), payload); } catch (_) {}
+      showToast(`Produk ${code} tersimpan.`);
+    };
+
+    window.deleteProductFromFirestore = async function(id) {
+      state.products = state.products.filter((p) => p.id !== id);
+      renderStorefrontCatalog();
+      renderAllCMS();
+      try { await deleteDoc(pubDoc('xenoroid_products', id)); } catch (_) {}
+      showToast('Produk dihapus.');
+    };
+
+    window.openLookbookEditorModal = function(id = null) {
+      const item = id ? state.lookbook.find((x) => x.id === id) : null;
+      document.getElementById('edit-lb-id').value = item ? item.id : '';
+      document.getElementById('edit-lb-title').value = item ? item.title : '';
+      document.getElementById('edit-lb-location').value = item ? item.location : 'Bandar Lampung, Lampung';
+      document.getElementById('edit-lb-code').value = item ? item.featuredCode : 'XNRD-01';
+      document.getElementById('edit-lb-img').value = item ? item.image : SEED_LOOKBOOK[0].image;
+      document.getElementById('edit-lb-caption').value = item ? item.caption : '';
+      const modal = document.getElementById('cms-lookbook-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeLookbookEditorModal = function() {
+      const modal = document.getElementById('cms-lookbook-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveLookbookToFirestore = async function(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('edit-lb-id').value.trim();
+      const id = existingId || 'lb-' + Date.now();
+      const payload = {
+        id,
+        title: document.getElementById('edit-lb-title').value.trim(),
+        location: document.getElementById('edit-lb-location').value.trim(),
+        featuredCode: document.getElementById('edit-lb-code').value.trim(),
+        image: document.getElementById('edit-lb-img').value.trim(),
+        caption: document.getElementById('edit-lb-caption').value.trim()
+      };
+      const idx = state.lookbook.findIndex((x) => x.id === id);
+      if (idx >= 0) state.lookbook[idx] = payload;
+      else state.lookbook.push(payload);
+      renderStorefrontLookbook();
+      renderAllCMS();
+      closeLookbookEditorModal();
+      try { await setDoc(pubDoc('xenoroid_lookbook', id), payload); } catch (_) {}
+      showToast('Lookbook tersimpan.');
+    };
+
+    window.deleteLookbookFromFirestore = async function(id) {
+      state.lookbook = state.lookbook.filter((x) => x.id !== id);
+      renderStorefrontLookbook();
+      renderAllCMS();
+      try { await deleteDoc(pubDoc('xenoroid_lookbook', id)); } catch (_) {}
+      showToast('Lookbook dihapus.');
+    };
+
+    window.openDropEditorModal = function(id = null) {
+      const d = id ? state.drops.find((x) => x.id === id) : null;
+      document.getElementById('edit-drop-id').value = d ? d.id : '';
+      document.getElementById('edit-drop-number').value = d ? d.number : 'Drop 01';
+      document.getElementById('edit-drop-status').value = d ? d.status : 'LIVE';
+      document.getElementById('edit-drop-title').value = d ? d.title : '';
+      document.getElementById('edit-drop-date').value = d ? d.date : 'December 2026';
+      document.getElementById('edit-drop-location').value = d ? d.location : 'Lampung';
+      document.getElementById('edit-drop-desc').value = d ? d.description : '';
+      const modal = document.getElementById('cms-drop-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDropEditorModal = function() {
+      const modal = document.getElementById('cms-drop-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveDropToFirestore = async function(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('edit-drop-id').value.trim();
+      const id = existingId || 'drop-' + Date.now();
+      const payload = {
+        id,
+        number: document.getElementById('edit-drop-number').value.trim(),
+        status: document.getElementById('edit-drop-status').value,
+        title: document.getElementById('edit-drop-title').value.trim(),
+        date: document.getElementById('edit-drop-date').value.trim(),
+        location: document.getElementById('edit-drop-location').value.trim(),
+        description: document.getElementById('edit-drop-desc').value.trim()
+      };
+      const idx = state.drops.findIndex((x) => x.id === id);
+      if (idx >= 0) state.drops[idx] = payload;
+      else state.drops.push(payload);
+      renderStorefrontDrops();
+      renderAllCMS();
+      closeDropEditorModal();
+      try { await setDoc(pubDoc('xenoroid_drops', id), payload); } catch (_) {}
+      showToast('Drop schedule tersimpan.');
+    };
+
+    window.deleteDropFromFirestore = async function(id) {
+      state.drops = state.drops.filter((x) => x.id !== id);
+      renderStorefrontDrops();
+      renderAllCMS();
+      try { await deleteDoc(pubDoc('xenoroid_drops', id)); } catch (_) {}
+      showToast('Drop dihapus.');
+    };
+
+    window.markOrderDispatched = async function(orderId) {
+      const o = state.orders.find((x) => x.id === orderId);
+      if (o) o.status = 'DISPATCHED';
+      renderAllCMS();
+      try { await updateDoc(pubDoc('xenoroid_orders', orderId), { status: 'DISPATCHED' }); } catch (_) {}
+      showToast(`Order ${orderId} ditandai Dispatched.`);
+    };
+
+    window.saveSecurityConfig = async function() {
+      const ownerEmail = document.getElementById('sec-owner-email').value.trim();
+      const ownerPin = document.getElementById('sec-owner-pin').value.trim();
+      if (!ownerEmail) return;
+      state.security = { ...state.security, ownerEmail, ownerPin };
+      try { await setDoc(pubDoc('xenoroid_config', 'security'), state.security); } catch (_) {}
+      showToast('Konfigurasi keamanan Owner disimpan.');
+    };
+
+    window.copyTextToClipboard = function(text, message) {
+      navigator.clipboard?.writeText(text);
+      showToast(message || 'Disalin ke clipboard!');
+    };
+
+    window.downloadSEOFile = function(filename) {
+      const content = filename === 'robots.txt'
+        ? `User-agent: *\nAllow: /\nSitemap: https://xeronoidclothes.com/sitemap.xml\n`
+        : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://xeronoidclothes.com/</loc><priority>1.0</priority></url>\n</urlset>`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    };
+
+    // Keyboard shortcut Ctrl + Shift + X for Owner Portal Gate
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'X' || e.key === 'x')) {
+        e.preventDefault();
+        openAdminPortal();
+      }
+    });
+
+    // Initial immediate render before Firebase finishes connecting
+    renderStorefrontHero();
+    renderStorefrontCatalog();
+    renderStorefrontLookbook();
+    renderStorefrontDrops();
+    renderBag();
+    bootFirebaseApp();
+  </script>
+</body>
+</html>
